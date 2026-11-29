@@ -442,6 +442,30 @@
     .case .body{order:-1;}
   }
 
+  /* ============ LOCAL PLUMBING ============ */
+  .local-plumbing{background:var(--bone);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .local-plumbing .wrap{padding-block:clamp(4.5rem,9vw,8rem);}
+  .lp-grid{display:grid;grid-template-columns:1fr;gap:clamp(1.5rem,4vw,4.5rem);align-items:start;}
+  .lp-head h2{font-size:clamp(1.9rem,1.3rem + 2.2vw,3rem);font-weight:300;letter-spacing:-.02em;max-width:14ch;}
+  .lp-head h2 em{font-style:italic;color:var(--blue);}
+  .lp-body .lead{
+    font-family:var(--serif);font-weight:300;color:var(--ink);
+    font-size:clamp(1.15rem,1rem + .6vw,1.4rem);line-height:1.5;margin:0;max-width:44ch;
+  }
+  .lp-body p{color:var(--muted);font-weight:300;line-height:1.68;margin:1.4rem 0 0;max-width:52ch;}
+  .lp-body p a{color:var(--blue);text-decoration:underline;text-underline-offset:.18em;}
+  .lp-body .lead a{color:var(--blue);}
+  .lp-jobs{
+    list-style:none;display:flex;flex-wrap:wrap;gap:.6rem .7rem;margin:2rem 0 0;padding:0;
+  }
+  .lp-jobs li{
+    font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    border:1px solid var(--line);border-radius:100px;padding:.4rem 1rem;background:var(--paper);
+  }
+  @media(min-width:900px){
+    .lp-grid{grid-template-columns:.8fr 1fr;gap:clamp(3rem,6vw,6rem);}
+  }
+
   /* ============ TRUST STRIP ============ */
   .trust{background:var(--bone);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .trust .wrap{padding-block:clamp(3rem,6vw,4.5rem);}
