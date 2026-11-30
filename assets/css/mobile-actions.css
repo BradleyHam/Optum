@@ -72,6 +72,21 @@
   color:rgba(246,242,234,.58);
 }
 
+/* Privacy policy link, sitting just above the site credit */
+.f-col .site-privacy{
+  display:block;
+  width:max-content;
+  margin-top:1.35rem;
+  padding:0;
+  font-size:.72rem;
+  line-height:1.4;
+  letter-spacing:.04em;
+  color:rgba(246,242,234,.5);
+  transition:color .3s ease;
+}
+.f-col .site-privacy:hover{color:var(--bronze-soft);}
+.f-col .site-privacy + .site-credit{margin-top:.55rem;}
+
 @media(max-width:999px){
   body{
     padding-bottom:0;
