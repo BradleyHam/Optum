@@ -12,6 +12,40 @@
   box-shadow:0 -24px 60px -28px rgba(0,10,18,.55);
 }
 .page-hero--plumbing .media img{object-position:center 45%;}
+
+/* Our own job photos slowly crossfade over the still, each with a barely
+   noticeable drift. The still stays underneath as the first and fallback frame. */
+.plumb-hero-slides{position:absolute;inset:0;pointer-events:none;}
+.plumb-hero-slides img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 50%;
+  opacity:0;transform:scale(1);transition:opacity 1.8s ease;will-change:transform,opacity;
+}
+.plumb-hero-slides img.is-on{opacity:1;}
+/* Every photo slowly zooms in for the whole time it is on screen, so something
+   is always happening without it feeling busy. Alternate photos lean slightly
+   left or right as they zoom. The zoom keeps running until a photo has fully
+   faded out. */
+.plumb-hero-slides img.is-moving{animation:plumbZoomL 10s linear forwards;}
+.plumb-hero-slides img:nth-child(even).is-moving{animation-name:plumbZoomR;}
+@keyframes plumbZoomL{from{transform:scale(1)}to{transform:scale(1.1) translate3d(-1%,0,0)}}
+@keyframes plumbZoomR{from{transform:scale(1)}to{transform:scale(1.1) translate3d(1%,0,0)}}
+@keyframes plumbDriftBase{from{transform:scale(1)}to{transform:scale(1.08) translate3d(-1.2%,0,0)}}
+@media(min-width:700px) and (prefers-reduced-motion:no-preference){
+  .page-hero--plumbing .media picture img{animation:plumbDriftBase 18s ease-in-out infinite alternate;}
+}
+.plumb-hero-credit{
+  position:absolute;z-index:2;left:0;right:0;bottom:clamp(1.2rem,2.5vw,1.8rem);
+  margin:0 auto;max-width:var(--wrap);padding-inline:var(--gutter);
+  pointer-events:none;
+}
+.plumb-hero-credit span{
+  display:inline-flex;align-items:center;gap:.7rem;
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,242,234,.78);
+  opacity:0;transform:translateY(6px);transition:opacity .6s ease,transform .6s ease;
+}
+.plumb-hero-credit span::before{content:"";width:22px;height:1px;background:var(--bronze-soft);}
+.plumb-hero-credit.is-on span{opacity:1;transform:none;}
+@media(max-width:699px){.plumb-hero-slides,.plumb-hero-credit{display:none;}}
 .page-hero--plumbing::after{
   background:
     linear-gradient(90deg,rgba(0,17,29,.82) 0%,rgba(0,17,29,.66) 50%,rgba(0,17,29,.5) 100%),
@@ -36,7 +70,19 @@
 }
 
 /* One quiet line of proof, no box */
-.plumb-quote{margin:clamp(2.2rem,4vw,3.2rem) 0 0;padding-top:1.6rem;max-width:30rem;border-top:1px solid rgba(246,242,234,.16);}
+.plumb-proof{
+  display:flex;flex-wrap:wrap;align-items:center;gap:1.6rem clamp(1.6rem,3vw,2.6rem);
+  margin:clamp(2.2rem,4vw,3.2rem) 0 0;padding-top:1.6rem;max-width:42rem;
+  border-top:1px solid rgba(246,242,234,.16);
+}
+.plumb-quote{margin:0;flex:1 1 20rem;max-width:30rem;}
+/* Master Plumbers membership sits beside the review as a second line of proof */
+.plumb-member{
+  flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;
+  padding-left:clamp(1.6rem,3vw,2.6rem);border-left:1px solid rgba(246,242,234,.16);
+}
+.plumb-member img{display:block;width:auto;height:46px;opacity:.92;}
+.plumb-member span{font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,242,234,.55);}
 .plumb-quote blockquote{
   margin:0;font-family:var(--serif);font-weight:300;font-style:italic;
   font-size:clamp(1rem,.96rem + .2vw,1.1rem);line-height:1.5;color:rgba(246,242,234,.9);
@@ -47,36 +93,41 @@
 /* Form card */
 .plumb-form-card{
   position:relative;background:var(--paper);color:var(--ink);
-  padding:clamp(1.75rem,3vw,2.75rem);
-  box-shadow:0 30px 80px -40px rgba(0,8,14,.8);
+  padding:clamp(2rem,3.4vw,3rem);border-radius:2px;
+  box-shadow:0 40px 90px -40px rgba(0,8,14,.85),0 12px 30px -18px rgba(0,8,14,.4);
   scroll-margin-top:96px;
 }
-.plumb-form-title{font-size:clamp(1.5rem,1.3rem + .6vw,1.85rem);font-weight:300;letter-spacing:-.015em;margin:0 0 1.6rem;}
+.plumb-form-title{font-size:clamp(1.6rem,1.35rem + .7vw,2rem);font-weight:300;letter-spacing:-.02em;line-height:1.1;margin:0;}
+.plumb-form-lede{margin:.8rem 0 2.2rem;font-size:.9rem;line-height:1.55;color:var(--muted);}
 
-.plumb-grid{display:grid;grid-template-columns:1fr;gap:1.35rem;}
+/* Fine-line fields: a label, a single rule, and plenty of air. Name and phone
+   share a row so the form reads as two short steps. */
+.plumb-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.9rem 1.6rem;}
+.plumb-field{min-width:0;}
 .plumb-field--full{grid-column:1 / -1;}
 .plumb-field label{
-  display:block;margin:0 0 .15rem;
-  font-size:.66rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  display:block;margin:0 0 .2rem;
+  font-size:.64rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
 }
 .plumb-optional{text-transform:none;letter-spacing:0;font-weight:400;opacity:.8;}
 .plumb-field input::placeholder{color:#a4a9ac;}
 .plumb-field input,.plumb-field select{
   width:100%;font:inherit;font-size:1rem;color:var(--ink);
-  background:transparent;border:0;border-bottom:1px solid rgba(14,20,23,.22);border-radius:0;
-  padding:.55rem 0 .6rem;transition:border-color .25s var(--ease);
+  background:transparent;border:0;border-bottom:1px solid rgba(14,20,23,.2);border-radius:0;
+  padding:.6rem 0 .7rem;transition:border-color .25s var(--ease),box-shadow .25s var(--ease);
   -webkit-appearance:none;appearance:none;
 }
+.plumb-field input:hover{border-bottom-color:rgba(14,20,23,.45);}
 .plumb-field select{
   cursor:pointer;padding-right:1.5rem;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a9814e' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right .2rem center;
 }
 .plumb-field select:invalid{color:#8a9094;}
-.plumb-field input:focus,.plumb-field select:focus{outline:none;border-bottom-color:var(--blue);box-shadow:0 1px 0 0 var(--blue);}
+.plumb-field input:focus,.plumb-field select:focus{outline:none;border-bottom-color:var(--bronze);box-shadow:0 1px 0 0 var(--bronze);}
 .plumb-form-card [aria-invalid="true"]{border-bottom-color:#b3261e;box-shadow:0 1px 0 0 #b3261e;}
 
-.plumb-submit{width:100%;justify-content:center;margin-top:2rem;padding-block:1.05rem;box-shadow:none;}
-.plumb-form-note{margin:1rem 0 0;font-size:.8rem;color:var(--muted);text-align:center;}
+.plumb-submit{width:100%;justify-content:center;margin-top:2.4rem;padding-block:1.1rem;box-shadow:none;}
+.plumb-form-note{margin:1.2rem 0 0;font-size:.8rem;color:var(--muted);text-align:center;}
 .plumb-form-note a{color:var(--blue);font-weight:600;white-space:nowrap;}
 .plumb-form-note a:hover{text-decoration:underline;}
 
@@ -117,8 +168,11 @@
   .page-hero--plumbing .wrap.plumb-hero{padding-top:min(36svh,320px);gap:2.25rem;}
   .page-hero--plumbing .title{font-size:clamp(1.6rem,7.8vw,2.6rem);}
   .page-hero--plumbing .sub{font-size:1rem;margin-top:1.2rem;font-weight:450;}
-  .plumb-quote{margin-top:1.8rem;padding-top:1.2rem;}
-  .plumb-grid{grid-template-columns:1fr;gap:1.2rem;}
+  .plumb-proof{margin-top:1.8rem;padding-top:1.2rem;gap:1.4rem;}
+  .plumb-member{padding-left:0;border-left:0;}
+  .plumb-member img{height:40px;}
+  .plumb-grid{gap:1.6rem 1.2rem;}
+  .plumb-form-card{padding:2rem 1.6rem;}
   .plumb-field input,.plumb-field select{font-size:16px;}
 }
 

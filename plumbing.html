@@ -25,7 +25,7 @@
 <link rel="preload" as="image" href="assets/plumbing-hero-optum.webp" media="(min-width: 700px)">
 <link rel="preload" as="image" href="assets/plumbing-hero-mobile-optum.webp" media="(max-width: 699px)">
 <link rel="stylesheet" href="assets/css/service-page.css?v=21">
-<link rel="stylesheet" href="assets/css/plumbing-page.css?v=13">
+<link rel="stylesheet" href="assets/css/plumbing-page.css?v=23">
 <link rel="stylesheet" href="assets/css/mobile-actions.css?v=12">
 <script type="application/ld+json">
 {
@@ -130,22 +130,37 @@
         <source media="(max-width: 699px)" srcset="assets/plumbing-hero-mobile-optum.webp">
         <img src="assets/plumbing-hero-optum.webp" alt="" fetchpriority="high">
       </picture>
+      <div class="plumb-hero-slides">
+        <img alt="" data-src="assets/media/projects/camp-glenorchy/pipework.webp" data-credit="Camp Glenorchy · pipework">
+        <img alt="" data-src="assets/media/projects/hidden-island/plant-room.webp" data-credit="Hidden Island · plant room">
+        <img alt="" data-src="assets/media/projects/henderson/services-ceiling.webp" data-credit="The Henderson Home · services">
+        <img alt="" data-src="assets/media/projects/henderson/plant-room.webp" data-credit="The Henderson Home · plant room">
+        <img alt="" data-src="assets/media/projects/camp-glenorchy/bathroom.webp" data-credit="Camp Glenorchy · bathroom">
+      </div>
     </div>
+    <p class="plumb-hero-credit" aria-hidden="true"><span></span></p>
     <div class="wrap plumb-hero">
       <div class="plumb-hero-copy">
         <p class="eyebrow">Plumbing</p>
         <h1 class="title">Local plumbers in <em>Wānaka and Queenstown.</em></h1>
         <p class="sub">Leaking pipe, trouble with your hot water, or planning a bathroom renovation? Tell us what you need and we’ll help you work out the next step.</p>
 
-        <figure class="plumb-quote">
-          <blockquote>“Clear quote, great explanation, very high quality work and a thorough clear up.”</blockquote>
-          <figcaption><span class="plumb-quote-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> Simon Pascoe · 5.0 on Google</figcaption>
-        </figure>
+        <div class="plumb-proof">
+          <figure class="plumb-quote">
+            <blockquote>“Clear quote, great explanation, very high quality work and a thorough clear up.”</blockquote>
+            <figcaption><span class="plumb-quote-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> Simon Pascoe · 5.0 on Google</figcaption>
+          </figure>
+          <div class="plumb-member">
+            <img src="assets/master-plumbers-logo-white.png" alt="Master Plumbers, Gasfitters and Drainlayers New Zealand" width="600" height="215">
+            <span>Master Plumbers member</span>
+          </div>
+        </div>
       </div>
 
       <div class="plumb-form-card" id="enquire">
         <div class="plumb-form-wrap">
           <h2 class="plumb-form-title">Tell us what you need.</h2>
+          <p class="plumb-form-lede">We’ll call you back. No obligation.</p>
 
           <form id="plumbingForm" novalidate>
             <div class="form-honey" aria-hidden="true">
@@ -154,7 +169,7 @@
             </div>
 
             <div class="plumb-grid">
-              <div class="plumb-field">
+              <div class="plumb-field plumb-field--full">
                 <label for="plumbMessage">What do you need help with?</label>
                 <input id="plumbMessage" name="Message" type="text" autocomplete="off" placeholder="e.g. leaking hot water cylinder" required>
               </div>
@@ -168,7 +183,7 @@
               </div>
             </div>
 
-            <button class="btn plumb-submit" type="submit">Send enquiry <span class="arw" aria-hidden="true">→</span></button>
+            <button class="btn plumb-submit" type="submit">Request a call back <span class="arw" aria-hidden="true">→</span></button>
             <p class="plumb-form-note" id="plumbFormNote" aria-live="polite">Urgent? Call <a href="tel:0800467886">0800 467 886</a></p>
           </form>
         </div>
@@ -473,6 +488,7 @@
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="assets/js/mobile-actions.js?v=2"></script>
 <script src="assets/js/site.js?v=14"></script>
-<script src="assets/js/plumbing-enquiry.js?v=17"></script>
+<script src="assets/js/plumbing-enquiry.js?v=19"></script>
+<script src="assets/js/plumbing-hero.js?v=3"></script>
 </body>
 </html>
