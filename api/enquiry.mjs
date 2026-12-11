@@ -56,6 +56,8 @@ async function recordEnquiry(data, { kind, service }) {
   const apiSecret = process.env.GA4_API_SECRET;
   if (!measurementId || !apiSecret || process.env.VERCEL_ENV !== 'production') return;
   const context = data._analytics && typeof data._analytics === 'object' ? data._analytics : {};
+  // From a browser opted out with ?analytics=off (testing): the email still goes out.
+  if (context.internal === true) return;
   const text = (value, max) => typeof value === 'string' ? value.slice(0, max) : '';
   const clientId = /^\d+\.\d+$/.test(text(context.client_id, 40)) ? context.client_id : `server.${crypto.randomUUID()}`;
   const sessionId = /^\d+$/.test(text(context.session_id, 20)) ? Number(context.session_id) : undefined;
