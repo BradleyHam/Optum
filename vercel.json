@@ -49,6 +49,106 @@
       "permanent": true
     },
     {
+      "source": "/heating",
+      "destination": "/heating.html",
+      "permanent": true
+    },
+    {
+      "source": "/heating/",
+      "destination": "/heating.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicing",
+      "destination": "/servicing.html",
+      "permanent": true
+    },
+    {
+      "source": "/servicing/",
+      "destination": "/servicing.html",
+      "permanent": true
+    },
+    {
+      "source": "/ventilation",
+      "destination": "/ventilation.html",
+      "permanent": true
+    },
+    {
+      "source": "/ventilation/",
+      "destination": "/ventilation.html",
+      "permanent": true
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/our-work",
+      "destination": "/our-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/our-work/",
+      "destination": "/our-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-camp-glenorchy",
+      "destination": "/project-camp-glenorchy.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-camp-glenorchy/",
+      "destination": "/project-camp-glenorchy.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-henderson-home",
+      "destination": "/project-henderson-home.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-henderson-home/",
+      "destination": "/project-henderson-home.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-hidden-island",
+      "destination": "/project-hidden-island.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-hidden-island/",
+      "destination": "/project-hidden-island.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-west-meadows",
+      "destination": "/project-west-meadows.html",
+      "permanent": true
+    },
+    {
+      "source": "/project-west-meadows/",
+      "destination": "/project-west-meadows.html",
+      "permanent": true
+    },
+    {
       "source": "/the-henderson-home",
       "destination": "/project-henderson-home.html",
       "permanent": true
@@ -730,12 +830,12 @@
     },
     {
       "source": "/privacy-policy",
-      "destination": "/",
+      "destination": "/privacy.html",
       "permanent": true
     },
     {
       "source": "/privacy-policy/",
-      "destination": "/",
+      "destination": "/privacy.html",
       "permanent": true
     },
     {
